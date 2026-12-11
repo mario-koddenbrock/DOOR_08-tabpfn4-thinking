@@ -1,0 +1,6 @@
+tabpfn-client>=0.11.2
+scikit-learn
+pandas
+numpy
+matplotlib
+pytest==9.2.0
