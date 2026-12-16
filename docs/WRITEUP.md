@@ -15,7 +15,7 @@ tested did not separate the two. Turning Thinking on blindly is not justified by
 ## Results
 
 Across the 135 targets, Thinking was better by more than 2% on 54 and worse on 49. The median
-change was +0.1%. On the Elo leaderboard the two arms are tied.
+change was +0.1%.
 
 By table size (rows per dataset, 129 targets with metadata):
 
