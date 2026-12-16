@@ -141,3 +141,10 @@ Reading, with limits:
 - Microgel: plain RMSE (49 to 58) is close to the target's SD (about 60), so both arms are near the mean. The 1% gain is not evidence of skill.
 - Ionosphere: 117 test rows per fold, so 1 - AUC values near 0.02 rest on a few misranked pairs. 3 folds, 2 datasets, no CI. These results do not confirm the rule.
 - Thinking fit time: mean 50 s, against 9 s for plain (the Thinking arm was paced at 125 s between fits).
+
+## Negative result: meta features (added after the feature importance run)
+
+- Random forest on the unsupervised meta features (90 features, 118 targets, grouped 5-fold CV by dataset): mean held-out R² -0.54. Importances are not reportable as findings.
+- Top two by permutation importance: `sp_baseline_area_ratio`, `sp_snr_db_median`. Spearman with the gain: 0.187 (p 0.043) and 0.192 (p 0.038). Not significant after accounting for the 90 features tested.
+- Script: `analysis/v4_thinking_feature_importance.py`. Figure: `analysis/v4_thinking_feature_importance.png` (not used in the README).
+- Plain TabPFN-4 (not Thinking) on the same 90 features and grouped 5-fold CV, 5 fits: R² -0.073 against -0.054 for the mean-guess baseline; Spearman with the gain -0.157. Script: `analysis/v4_thinking_tabpfn_gain.py`. Output: `scratch/v4_thinking_tabpfn_gain.json`. Cost: 5 plain API fits, about 1 s each.

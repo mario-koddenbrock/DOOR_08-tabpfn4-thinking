@@ -1,0 +1,7 @@
+|--- ax_frac_fingerprint <= 0.30
+|   |--- class: 0
+|--- ax_frac_fingerprint >  0.30
+|   |--- sp_snr_db_median <= 26.42
+|   |   |--- class: 0
+|   |--- sp_snr_db_median >  26.42
+|   |   |--- class: 1

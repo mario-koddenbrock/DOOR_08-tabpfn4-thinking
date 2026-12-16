@@ -6,14 +6,13 @@ the per-bin summary, a one-line rule and its accuracy against the majority guess
 fit-time cost of the Thinking arm. Writes nothing.
 """
 
+import argparse
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).parent
-RB = Path("/Users/koddenbrock/Repository/RamanBench")
-DATASETS = RB / "src/raman_bench/data/precomputed/datasets.csv"
-AGG = RB / "scratch/tpfn4_think/agg/aggregated_20261211_stitched/model_results.csv"
+DATASETS = HERE / "data" / "datasets_meta.csv"
 PLAIN, THINK = "TabPFN-V4", "TabPFN-V4-Thinking-high"
 BINS = [0, 100, 300, 1000, float("inf")]
 LABELS = ["<100", "100-300", "300-1000", ">=1000"]
@@ -31,10 +30,14 @@ def summarise(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("aggregate", type=Path, nargs="?",
+                    help="RamanBench aggregate model_results.csv, for the fit-time line (optional)")
+    args = ap.parse_args()
     t = pd.read_csv(HERE / "v4_thinking_compare.csv")
     t["dataset_id"] = t.dataset.str.rsplit("__", n=1).str[0]
 
-    rows = pd.read_csv(DATASETS).rename(columns={"Samples": "rows"})
+    rows = pd.read_csv(DATASETS)
     t = t.merge(rows[["dataset_id", "rows"]], on="dataset_id", how="inner")
     print(f"targets with rows known: {len(t)} of 135 (excluded: no RamanBench metadata)", flush=True)
     t["bin"] = pd.cut(t.rows, BINS, right=False, labels=LABELS)
@@ -60,7 +63,11 @@ def main() -> None:
           f"{max(t.helped.mean(), 1 - t.helped.mean()):.1%} (in-sample; bins picked from TabPFN-3.5 data)",
           flush=True)
 
-    agg = pd.read_csv(AGG, usecols=["dataset", "fold", "method", "time_train_s"])
+    if args.aggregate is None:
+        print("fit-time line skipped: pass the RamanBench aggregate to print it", flush=True)
+        print("SUMMARY done", flush=True)
+        return
+    agg = pd.read_csv(args.aggregate, usecols=["dataset", "fold", "method", "time_train_s"])
     agg = agg[agg.method.isin([PLAIN, THINK])]
     secs = agg.groupby("method").time_train_s.median()
     print(f"median fit seconds per fold: plain {secs[PLAIN]:.1f}, Thinking high {secs[THINK]:.1f}, "
