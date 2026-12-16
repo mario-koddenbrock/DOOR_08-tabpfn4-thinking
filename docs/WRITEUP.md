@@ -7,7 +7,7 @@ tested did not separate the two. Turning Thinking on blindly is not justified by
 ## What we compared
 
 - Plain TabPFN-4 (`v4_default`) against TabPFN-4 with Thinking at effort high, on the same folds.
-- 135 targets from RamanBench (Raman spectroscopy tasks), 3 to 5 folds each. Gain is the relative
+- 135 targets from RamanBench (Raman spectroscopy tasks), 3 folds each. Gain is the relative
   reduction in error: (plain error − Thinking error) / plain error. A target counts as "helped" or
   "hurt" when the change is more than 2%.
 - Four new held-out datasets, one per size band, 3 folds each, to test the pattern (see below).
